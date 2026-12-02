@@ -7,7 +7,7 @@ import unittest
 
 import coords
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATRIX = os.path.join(BASE, "conf", "coords_matrix.json")
 
 

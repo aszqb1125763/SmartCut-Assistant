@@ -12,7 +12,7 @@ import unittest
 import make_release
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LAUNCHERS = (
     "安装并启动.bat",
     "安装到指定目录.bat",

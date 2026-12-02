@@ -222,7 +222,7 @@ class StandaloneSubtitleTests(unittest.TestCase):
         self.assertEqual(0, stale_track["clips"][0]["segments_in_clip"])
 
     def test_panel_refreshes_sequence_before_standalone_post(self):
-        path = os.path.join(os.path.dirname(__file__), "pr_bridge", "js", "main.js")
+        path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "pr_bridge", "js", "main.js")
         with open(path, encoding="utf-8") as handle:
             source = handle.read()
         start = source.index("function transcribeSequence()")

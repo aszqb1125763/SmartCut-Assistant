@@ -21,7 +21,7 @@ from brains import dsp
 from brains.base import (AudioSource, BrainPlugin, FrameSource, RAW_KINDS,
                          WordSource)
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(BASE, "brains")
 PLUGIN_FILES = ("audio_brain.py", "speech_brain.py", "picture_brain.py")
 

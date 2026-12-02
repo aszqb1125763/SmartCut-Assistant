@@ -101,7 +101,7 @@ class OneClickInstallerTests(unittest.TestCase):
             install.assert_called_once_with(source, target.root)
 
     def test_entrypoints_default_to_auto_install_and_launch(self):
-        root = Path(__file__).resolve().parent
+        root = Path(__file__).resolve().parents[1]
         batch = (root / "安装并启动.bat").read_text(encoding="utf-8")
         setup = (root / "setup_windows.ps1").read_text(encoding="utf-8")
         choose = (root / "安装到指定目录.bat").read_text(encoding="utf-8")

@@ -15,7 +15,7 @@ import os
 import re
 import unittest
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 #: 会调用本地模型的模块（谁调模型谁受约束）
 MODEL_FILES = ("longchain.py", "script_writer.py", "director.py",

@@ -16,8 +16,8 @@ import unittest
 
 import decision
 import model_gateway as gateway
-from test_axis_snapshot import rising_falling
-from test_brain_calc import FakeCalculator
+from tests.test_axis_snapshot import rising_falling
+from tests.test_brain_calc import FakeCalculator
 
 WORDS = [
     {"start": 0.0, "end": 0.5, "word": "我们"},

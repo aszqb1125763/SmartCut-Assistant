@@ -16,7 +16,7 @@ import unittest
 import coords
 import tolerance
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVE = os.path.join(os.path.dirname(BASE), "_规范")
 DOC_04 = os.path.join(ARCHIVE, "04_阈值与量纲.md")
 

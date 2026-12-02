@@ -20,7 +20,7 @@ import unittest
 
 import decision
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(BASE, "brains")
 
 

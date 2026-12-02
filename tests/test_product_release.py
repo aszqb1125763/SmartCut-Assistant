@@ -18,7 +18,7 @@ import release_policy
 import product_info
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_target_installer():
@@ -91,13 +91,13 @@ class ProductReleaseTests(unittest.TestCase):
 
     def test_ui_has_real_tutorial_and_subtitle_actions(self):
         import ast
-        window = (ROOT / "ui_main.py").read_text(encoding="utf-8")
-        actions = (ROOT / "ui_index_actions.py").read_text(encoding="utf-8")
+        window = (ROOT / "ui" / "main.py").read_text(encoding="utf-8")
+        actions = (ROOT / "ui" / "index_actions.py").read_text(encoding="utf-8")
         self.assertIn('actions.quick_sub(self, "srt")', window)
         self.assertIn('actions.quick_sub(self, "ass")', window)
         self.assertIn("sd.write_srt", actions)
         self.assertIn("sd.write_ass", actions)
-        for filename in ("cards_ui.py", "ui_autoedit.py", "autoedit_gui.py"):
+        for filename in ("ui/cards.py", "ui/autoedit.py", "autoedit_gui.py"):
             tree = ast.parse((ROOT / filename).read_text(encoding="utf-8"))
             self.assertFalse(any(isinstance(n, ast.ClassDef) and "MainWindow" in n.name
                                  for n in ast.walk(tree)), filename)

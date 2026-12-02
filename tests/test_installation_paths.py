@@ -65,7 +65,7 @@ class InstallationPathTests(unittest.TestCase):
             ])
             result = subprocess.run(
                 [sys.executable, "-c", code], env=environment,
-                cwd=str(Path(__file__).resolve().parent), capture_output=True,
+                cwd=str(Path(__file__).resolve().parents[1]), capture_output=True,
                 text=True, encoding="utf-8", errors="replace", timeout=30,
                 creationflags=_ISOLATED_PROCESS_FLAGS)
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
@@ -130,7 +130,7 @@ class InstallationPathTests(unittest.TestCase):
                     """)
                 result = subprocess.run(
                     [sys.executable, "-c", code], env=environment,
-                    cwd=str(Path(__file__).resolve().parent), capture_output=True,
+                    cwd=str(Path(__file__).resolve().parents[1]), capture_output=True,
                     text=True, encoding="utf-8", errors="replace", timeout=30,
                     creationflags=_ISOLATED_PROCESS_FLAGS)
                 self.assertEqual(0, result.returncode, result.stdout + result.stderr)
@@ -217,7 +217,7 @@ class InstallationPathTests(unittest.TestCase):
                     """)
                 result = subprocess.run(
                     [sys.executable, "-c", code], env=environment,
-                    cwd=str(Path(__file__).resolve().parent), capture_output=True,
+                    cwd=str(Path(__file__).resolve().parents[1]), capture_output=True,
                     text=True, encoding="utf-8", errors="replace", timeout=30,
                     creationflags=_ISOLATED_PROCESS_FLAGS)
                 self.assertEqual(0, result.returncode, result.stdout + result.stderr)

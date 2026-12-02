@@ -11,7 +11,7 @@ from __future__ import annotations
 import unittest
 
 import model_gateway as gateway
-from test_brain_calc import FakeCalculator
+from tests.test_brain_calc import FakeCalculator
 
 WORDS = [
     {"start": 0.0, "end": 0.5, "word": "我们"},

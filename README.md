@@ -34,12 +34,13 @@ SmartCut 把 Windows 上的长视频、录播和游戏实况整理成三种结�
 
 | 职责 | 从这里看 |
 | --- | --- |
-| 应用启动、窗口和设置 | [app_main.py](app_main.py) → [desktop_app.py](desktop_app.py) → [ui_main.py](ui_main.py)；`ui_settings.py` 管设置，`ui_queuepanel.py` 管队列面板 |
+| 应用启动、窗口和设置 | [app_main.py](app_main.py) → [desktop_app.py](desktop_app.py) → [ui/main.py](ui/main.py)；[ui/settings.py](ui/settings.py) 管设置，[ui/queuepanel.py](ui/queuepanel.py) 管队列面板；根级旧模块名保留兼容导入 |
 | 素材分析与复用 | [index.py](index.py)、`asr.py`、[brains/](brains/)、`audio_evidence_cache.py`、`video_frame_cache.py` |
 | 自动剪辑和交付 | [autopilot.py](autopilot.py) 接收任务，[workflow_engine.py](workflow_engine.py) 定义阶段依赖，`workflow_editorial.py` 处理分析与剪辑，`workflow_delivery.py` 发布成片与报告 |
 | 状态与媒体工具 | [state_store.py](state_store.py) 写配置和索引，[task_memory.py](task_memory.py) 存任务检查点，[media_tools.py](media_tools.py) 解析并验证自定义、升级保留、自动准备或 PATH 中的媒体工具 |
 | Premiere、安装和发行 | [pr_bridge/](pr_bridge/)、`sync_server.py`、`setup_windows.ps1`、[make_release.py](make_release.py)、[发行文件清单](build_tools/release-files.json) |
 | 用户文档与维护 | [docs/](docs/)、[开发与构建](docs/开发与构建.md)、[贡献指南](CONTRIBUTING.md)、[发布检查清单](RELEASE_CHECKLIST.md) |
+| 自动化测试 | [tests/README.md](tests/README.md) 集中维护回归测试，生产模块由应用入口和领域模块调用 |
 
 安装与排查：[安装指南](docs/安装指南.md) · [故障排查](docs/故障排查.md) · [Premiere 插件](docs/Premiere插件.md) · [字幕与工程](docs/字幕与工程.md)。项目记录：[更新记录](CHANGELOG.md) · [v1.1.6 发行说明](RELEASE_NOTES.md) · [开源发布范围](OPEN_SOURCE_DECISIONS.md) · [安全政策](SECURITY.md)。
 

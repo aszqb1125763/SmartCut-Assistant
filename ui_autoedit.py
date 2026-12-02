@@ -1,5 +1,4 @@
-"""旧启动命令保留兼容；所有启动方式使用同一个主窗口。"""
-from app_main import main
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+"""Compatibility import for the UI implementation in ui/autoedit.py."""
+import sys as _sys
+from ui import autoedit as _implementation
+_sys.modules[__name__] = _implementation

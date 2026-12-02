@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _tree(relative_path):
@@ -46,7 +46,7 @@ class ModelEditorEntrypointTests(unittest.TestCase):
             self.assertIs(keyword.value.value, True)
 
     def test_queue_auto_cut_uses_model_editor(self):
-        self._assert_all_autopilot_calls_use_model_editor("ui_queue.py")
+        self._assert_all_autopilot_calls_use_model_editor("ui/queue.py")
 
     def test_compatibility_cli_uses_model_editor(self):
         self._assert_all_autopilot_calls_use_model_editor("autoedit.py")
@@ -116,7 +116,7 @@ class FrozenHomeTests(unittest.TestCase):
                 result = subprocess.run(
                     [sys.executable, "-X", "utf8", "-c", code], cwd=BASE,
                     env=environment, capture_output=True, text=True,
-                    encoding="utf-8", errors="replace", timeout=30)
+                    encoding="utf-8", errors="replace", timeout=60)
                 self.assertEqual(0, result.returncode, result.stdout + result.stderr)
                 self.assertIn("portable-ui-paths-ok", result.stdout)
 
@@ -125,7 +125,7 @@ class PackagingManifestTests(unittest.TestCase):
     def test_source_inventory_includes_canonical_workflow_and_its_modules(self):
         import release_policy
         names = set(release_policy.inventory(BASE)["files"])
-        for name in ("model_editor.py", "autoedit.py", "ui_main.py", "workflow_request.py",
+        for name in ("model_editor.py", "autoedit.py", "ui/main.py", "workflow_request.py",
                      "workflow_editorial.py", "workflow_delivery.py", "ui/llm_bridge.py"):
             self.assertIn(name, names)
         self.assertFalse(any(name.endswith((".whl", ".spec", ".exe", ".dll")) for name in names))

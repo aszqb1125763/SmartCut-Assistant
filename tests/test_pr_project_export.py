@@ -14,7 +14,7 @@ import pr_workflow
 import sync_server
 
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST_JSX = os.path.join(ROOT, "pr_bridge", "jsx", "host.jsx")
 
 

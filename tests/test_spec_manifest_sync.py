@@ -18,7 +18,7 @@ import unittest
 
 import coords
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNTIME_MANIFEST = os.path.join(BASE, "conf", "spec_manifest.json")
 ARCHIVE = os.path.join(os.path.dirname(BASE), "_规范")
 ARCHIVE_MANIFEST = os.path.join(ARCHIVE, "spec_manifest.json")
@@ -80,10 +80,11 @@ class DoneClauseNeedsTest(unittest.TestCase):
 
     def _test_names(self):
         names = set()
-        for filename in os.listdir(BASE):
+        tests_dir = os.path.join(BASE, "tests")
+        for filename in os.listdir(tests_dir):
             if not (filename.startswith("test_") and filename.endswith(".py")):
                 continue
-            path = os.path.join(BASE, filename)
+            path = os.path.join(tests_dir, filename)
             with open(path, encoding="utf-8") as handle:
                 for match in re.finditer(r"def (test_[A-Za-z0-9_]+)\s*\(", handle.read()):
                     names.add(match.group(1).lower())

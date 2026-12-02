@@ -68,7 +68,7 @@ class ReleaseBootstrapTests(unittest.TestCase):
             self.assertIn(relative, files)
 
     def test_release_pins_runtime_and_excludes_retired_plugin_binary(self):
-        root = Path(__file__).resolve().parent
+        root = Path(__file__).resolve().parents[1]
         files = release_policy.inventory(root)["files"]
         self.assertIn("constraints-runtime.txt", files)
         constraints = (root / "constraints-runtime.txt").read_text(encoding="utf-8")
